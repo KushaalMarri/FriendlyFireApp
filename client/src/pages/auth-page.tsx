@@ -39,12 +39,10 @@ export default function AuthPage() {
     <div className="min-h-screen bg-background overflow-hidden">
       {/* Beautiful gradient background */}
       <div className="fixed inset-0 bg-gradient-to-br from-background via-muted to-accent opacity-80 -z-10"></div>
-      
       {/* Floating geometric shapes */}
       <div className="fixed top-20 left-10 w-32 h-32 bg-chart-3 rounded-full opacity-10 blur-xl -z-10"></div>
       <div className="fixed bottom-20 right-10 w-48 h-48 bg-chart-1 rounded-full opacity-10 blur-xl -z-10"></div>
       <div className="fixed top-1/2 left-1/2 w-24 h-24 bg-chart-2 rounded-full opacity-10 blur-xl -z-10"></div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
         {/* Left Column - Auth Forms */}
         <div className="flex items-center justify-center p-8">
@@ -54,7 +52,7 @@ export default function AuthPage() {
                 <div className="w-12 h-12 bg-gradient-to-br from-chart-1 to-chart-2 rounded-2xl flex items-center justify-center">
                   <Flame className="w-7 h-7 text-white" />
                 </div>
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-chart-1 to-chart-2 bg-clip-text text-transparent font-serif">
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-chart-1 to-chart-2 bg-clip-text font-serif text-[#f20c0c00]">
                   FriendlyFire
                 </h1>
               </div>
