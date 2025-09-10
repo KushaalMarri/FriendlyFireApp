@@ -8,11 +8,17 @@ import { ProtectedRoute } from "@/lib/protected-route";
 import NotFound from "@/pages/not-found";
 import AuthPage from "@/pages/auth-page";
 import Dashboard from "@/pages/dashboard";
+import ChallengesPage from "@/pages/challenges-page";
+import FriendsPage from "@/pages/friends-page";
+import LeaderboardPage from "@/pages/leaderboard-page";
 
 function Router() {
   return (
     <Switch>
       <ProtectedRoute path="/" component={Dashboard} />
+      <ProtectedRoute path="/challenges" component={ChallengesPage} />
+      <ProtectedRoute path="/friends" component={FriendsPage} />
+      <ProtectedRoute path="/leaderboard" component={LeaderboardPage} />
       <Route path="/auth" component={AuthPage} />
       <Route component={NotFound} />
     </Switch>

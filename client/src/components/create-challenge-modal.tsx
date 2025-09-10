@@ -1,11 +1,22 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -17,7 +28,10 @@ interface CreateChallengeModalProps {
   onClose: () => void;
 }
 
-export default function CreateChallengeModal({ isOpen, onClose }: CreateChallengeModalProps) {
+export default function CreateChallengeModal({
+  isOpen,
+  onClose,
+}: CreateChallengeModalProps) {
   const { toast } = useToast();
   const [formData, setFormData] = useState<{
     title: string;
@@ -77,7 +91,7 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     const challengeData: InsertChallenge = {
       title: formData.title,
       description: formData.description,
@@ -102,14 +116,25 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
       <DialogContent className="glass-card rounded-3xl p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center justify-between mb-6">
-            <DialogTitle className="text-2xl font-bold font-serif">Create New Challenge</DialogTitle>
-            <Button variant="ghost" onClick={handleClose} className="text-muted-foreground hover:text-foreground transition-colors" data-testid="button-close-modal">
+            <DialogTitle className="text-2xl font-bold font-serif">
+              Create New Challenge
+            </DialogTitle>
+            <Button
+              variant="ghost"
+              onClick={handleClose}
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="button-close-modal"
+            >
               <X className="w-5 h-5" />
             </Button>
           </div>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-6" data-testid="form-create-challenge">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6"
+          data-testid="form-create-challenge"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <Label htmlFor="title">Challenge Name</Label>
@@ -118,21 +143,35 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
                 type="text"
                 placeholder="e.g., 30-Day Fitness Journey"
                 value={formData.title}
-                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, title: e.target.value })
+                }
                 required
                 data-testid="input-challenge-title"
               />
             </div>
-            
+
             <div>
               <Label htmlFor="type">Challenge Type</Label>
-              <Select value={formData.type} onValueChange={(value) => setFormData({ ...formData, type: value as "numeric" | "boolean" | "photo" })}>
+              <Select
+                value={formData.type}
+                onValueChange={(value) =>
+                  setFormData({
+                    ...formData,
+                    type: value as "numeric" | "boolean" | "photo",
+                  })
+                }
+              >
                 <SelectTrigger data-testid="select-challenge-type">
                   <SelectValue placeholder="Select challenge type" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="numeric">Numeric (Steps, Pages, etc.)</SelectItem>
-                  <SelectItem value="boolean">Boolean (Yes/No Daily)</SelectItem>
+                  <SelectItem value="numeric">
+                    Numeric (Steps, Pages, etc.)
+                  </SelectItem>
+                  <SelectItem value="boolean">
+                    Boolean (Yes/No Daily)
+                  </SelectItem>
                   <SelectItem value="photo">Photo Proof Required</SelectItem>
                 </SelectContent>
               </Select>
@@ -146,7 +185,9 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
               placeholder="Describe your challenge..."
               rows={3}
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               required
               data-testid="textarea-challenge-description"
             />
@@ -159,24 +200,28 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
                 id="startDate"
                 type="date"
                 value={formData.startDate}
-                onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, startDate: e.target.value })
+                }
                 required
                 data-testid="input-start-date"
               />
             </div>
-            
+
             <div>
               <Label htmlFor="endDate">End Date</Label>
               <Input
                 id="endDate"
                 type="date"
                 value={formData.endDate}
-                onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, endDate: e.target.value })
+                }
                 required
                 data-testid="input-end-date"
               />
             </div>
-            
+
             <div>
               <Label htmlFor="targetValue">Target Value</Label>
               <Input
@@ -184,13 +229,15 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
                 type="number"
                 placeholder="e.g., 10000"
                 value={formData.targetValue}
-                onChange={(e) => setFormData({ ...formData, targetValue: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, targetValue: e.target.value })
+                }
                 data-testid="input-target-value"
               />
             </div>
           </div>
 
-          {formData.type === 'numeric' && (
+          {formData.type === "numeric" && (
             <div>
               <Label htmlFor="unit">Unit (Optional)</Label>
               <Input
@@ -198,7 +245,9 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
                 type="text"
                 placeholder="e.g., steps, pages, minutes"
                 value={formData.unit}
-                onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, unit: e.target.value })
+                }
                 data-testid="input-unit"
               />
             </div>
@@ -208,7 +257,9 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
             <Checkbox
               id="publicChallenge"
               checked={formData.isPublic}
-              onCheckedChange={(checked) => setFormData({ ...formData, isPublic: checked as boolean })}
+              onCheckedChange={(checked) =>
+                setFormData({ ...formData, isPublic: checked as boolean })
+              }
               data-testid="checkbox-public-challenge"
             />
             <Label htmlFor="publicChallenge" className="text-sm">
@@ -217,8 +268,8 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
           </div>
 
           <div className="flex space-x-4">
-            <Button 
-              type="button" 
+            <Button
+              type="button"
               variant="secondary"
               className="flex-1 bg-muted hover:bg-muted/80 text-foreground py-3 rounded-xl font-medium transition-colors"
               onClick={handleClose}
@@ -226,8 +277,8 @@ export default function CreateChallengeModal({ isOpen, onClose }: CreateChalleng
             >
               Cancel
             </Button>
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               className="flex-1 floating-action text-white py-3 rounded-xl font-medium"
               disabled={createChallengeMutation.isPending}
               data-testid="button-submit-challenge"

@@ -93,7 +93,7 @@ export default function AuthPage() {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full floating-action text-white"
+                    className="w-full floating-action text-black"
                     disabled={loginMutation.isPending}
                     data-testid="button-login"
                   >
@@ -157,7 +157,7 @@ export default function AuthPage() {
                   </div>
                   <Button
                     type="submit"
-                    className="w-full floating-action text-white"
+                    className="w-full floating-action text-black"
                     disabled={registerMutation.isPending}
                     data-testid="button-register"
                   >
