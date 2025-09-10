@@ -104,7 +104,7 @@ export default function ChallengesPage() {
   );
 
   const isParticipating = (challengeId: string | number) => {
-    return myParticipations.some(p => p.challengeId.toString() === challengeId.toString());
+    return myParticipations.some(p => p.challengeId && p.challengeId.toString() === challengeId.toString());
   };
 
   const getChallengeStatus = (challenge: Challenge) => {

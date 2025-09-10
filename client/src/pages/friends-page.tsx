@@ -120,7 +120,7 @@ export default function FriendsPage() {
     },
   });
 
-  const getFriendshipStatus = (userId: number) => {
+  const getFriendshipStatus = (userId: string) => {
     if (friends.some(f => f.friend.id === userId)) return "friends";
     if (sentRequests.some(r => r.friend.id === userId)) return "pending";
     if (friendRequests.some(r => r.requester.id === userId)) return "received";
@@ -144,7 +144,7 @@ export default function FriendsPage() {
               </Avatar>
               <div>
                 <h3 className="font-semibold text-white">{targetUser.username}</h3>
-                <p className="text-white/70 text-sm">{targetUser.points || 0} points</p>
+                <p className="text-white/70 text-sm">{targetUser.totalPoints || 0} points</p>
               </div>
             </div>
             
@@ -153,7 +153,7 @@ export default function FriendsPage() {
                 {status === "none" && (
                   <Button
                     size="sm"
-                    onClick={() => sendFriendRequestMutation.mutate(targetUser.id)}
+                    onClick={() => sendFriendRequestMutation.mutate(Number(targetUser.id))}
                     disabled={sendFriendRequestMutation.isPending}
                     className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white border-0"
                     data-testid={`button-add-friend-${targetUser.id}`}
@@ -174,7 +174,7 @@ export default function FriendsPage() {
                   <div className="flex gap-1">
                     <Button
                       size="sm"
-                      onClick={() => acceptFriendRequestMutation.mutate(requestId)}
+                      onClick={() => acceptFriendRequestMutation.mutate(Number(requestId))}
                       disabled={acceptFriendRequestMutation.isPending}
                       className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 text-white border-0"
                       data-testid={`button-accept-${requestId}`}
@@ -184,7 +184,7 @@ export default function FriendsPage() {
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => rejectFriendRequestMutation.mutate(requestId)}
+                      onClick={() => rejectFriendRequestMutation.mutate(Number(requestId))}
                       disabled={rejectFriendRequestMutation.isPending}
                       className="border-white/20 text-white hover:bg-white/10"
                       data-testid={`button-reject-${requestId}`}
@@ -198,7 +198,7 @@ export default function FriendsPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    onClick={() => removeFriendMutation.mutate(friendshipId)}
+                    onClick={() => removeFriendMutation.mutate(Number(friendshipId))}
                     disabled={removeFriendMutation.isPending}
                     className="border-red-500/50 text-red-400 hover:bg-red-500/10"
                     data-testid={`button-remove-friend-${friendshipId}`}
