@@ -1,0 +1,914 @@
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FriendlyFire - Social Competition App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+       theme: {
+         extend: {
+          borderRadius: {
+          lg: "var(--radius)",
+          md: "calc(var(--radius) - 2px)",
+          sm: "calc(var(--radius) - 4px)",
+          },
+          colors: {
+          background: "var(--background)",
+          foreground: "var(--foreground)",
+          card: {
+             DEFAULT: "var(--card)",
+             foreground: "var(--card-foreground)",
+          },
+          popover: {
+             DEFAULT: "var(--popover)",
+             foreground: "var(--popover-foreground)",
+          },
+          primary: {
+             DEFAULT: "var(--primary)",
+             foreground: "var(--primary-foreground)",
+          },
+          secondary: {
+             DEFAULT: "var(--secondary)",
+             foreground: "var(--secondary-foreground)",
+          },
+          muted: {
+             DEFAULT: "var(--muted)",
+             foreground: "var(--muted-foreground)",
+          },
+          accent: {
+             DEFAULT: "var(--accent)",
+             foreground: "var(--accent-foreground)",
+          },
+          destructive: {
+             DEFAULT: "var(--destructive)",
+             foreground: "var(--destructive-foreground)",
+          },
+          border: "var(--border)",
+          input: "var(--input)",
+          ring: "var(--ring)",
+          chart: {
+             "1": "var(--chart-1)",
+             "2": "var(--chart-2)",
+             "3": "var(--chart-3)",
+             "4": "var(--chart-4)",
+             "5": "var(--chart-5)",
+          }
+          },
+          fontFamily: {
+          sans: ["var(--font-sans)"],
+          serif: ["var(--font-serif)"],
+          mono: ["var(--font-mono)"],
+       }
+  },
+}
+    };
+    </script>
+    <style>
+    :root {
+      --card: hsl(47.14, 87.5%, 96.86%);
+      --ring: hsl(39.27, 43.31%, 24.9%);
+      --input: hsl(44.21, 26.76%, 86.08%);
+      --muted: hsl(38.4, 60.98%, 91.96%);
+      --accent: hsl(74.4, 39.68%, 87.65%);
+      --border: hsl(44.21, 26.76%, 86.08%);
+      --radius: 0.875rem;
+      --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --chart-1: hsl(203.8863 88.2845% 53.1373%);
+      --chart-2: hsl(159.7826 100% 36.0784%);
+      --chart-3: hsl(42.0290 92.8251% 56.2745%);
+      --chart-4: hsl(147.1429 78.5047% 41.9608%);
+      --chart-5: hsl(341.4894 75.2000% 50.9804%);
+      --popover: hsl(0 0% 100%);
+      --primary: hsl(38.23, 87.6%, 74.71%);
+      --sidebar: hsl(180 6.6667% 97.0588%);
+      --spacing: 0.25rem;
+      --font-mono: 'Space Grotesk', sans-serif;
+      --font-sans: 'Lora', serif;
+      --secondary: hsl(39.27, 43.31%, 24.9%);
+      --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --background: hsl(45, 100%, 96.86%);
+      --font-serif: 'Geist', sans-serif;
+      --foreground: hsl(38.18, 53.23%, 24.31%);
+      --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+      --destructive: hsl(0.49, 54.19%, 55.49%);
+      --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+      --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+      --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+      --card-foreground: hsl(210 25% 7.8431%);
+      --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+      --tracking-normal: 0em;
+      --muted-foreground: hsl(38.18, 53.23%, 24.31%);
+      --accent-foreground: hsl(91.43, 10.55%, 39.02%);
+      --popover-foreground: hsl(210 25% 7.8431%);
+      --primary-foreground: hsl(39.27, 43.31%, 24.9%);
+      --sidebar-foreground: hsl(210 25% 7.8431%);
+      --secondary-foreground: hsl(39.75, 86.96%, 81.96%);
+      --destructive-foreground: hsl(0 0% 100%);
+      --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+      --sidebar-primary-foreground: hsl(0 0% 100%);
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+
+    .glass-dark {
+      background: rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .floating-action {
+      background: linear-gradient(135deg, hsl(var(--chart-1)) 0%, hsl(var(--chart-2)) 100%);
+      box-shadow: 0 8px 24px rgba(31, 38, 135, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .floating-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(31, 38, 135, 0.4);
+    }
+
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+
+    .notification-dot {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .leaderboard-item {
+      transition: all 0.3s ease;
+    }
+
+    .leaderboard-item:hover {
+      transform: translateX(8px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-background font-sans text-foreground overflow-x-hidden">
+  <!-- Beautiful gradient background -->
+  <div class="fixed inset-0 bg-gradient-to-br from-background via-muted to-accent opacity-80 -z-10"></div>
+  
+  <!-- Floating geometric shapes for visual interest -->
+  <div class="fixed top-20 left-10 w-32 h-32 bg-chart-3 rounded-full opacity-10 blur-xl -z-10"></div>
+  <div class="fixed bottom-20 right-10 w-48 h-48 bg-chart-1 rounded-full opacity-10 blur-xl -z-10"></div>
+  <div class="fixed top-1/2 left-1/2 w-24 h-24 bg-chart-2 rounded-full opacity-10 blur-xl -z-10"></div>
+
+  <!-- @COMPONENT: Header Navigation -->
+  <header class="sticky top-0 z-50 w-full">
+    <nav class="glass-card mx-4 mt-4 rounded-2xl px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="flex items-center space-x-2">
+            <div class="w-10 h-10 bg-gradient-to-br from-chart-1 to-chart-2 rounded-xl flex items-center justify-center">
+              <i class="fas fa-fire text-white text-lg"></i>
+            </div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-chart-1 to-chart-2 bg-clip-text text-transparent">
+              FriendlyFire
+            </h1>
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#" class="text-foreground hover:text-chart-1 transition-colors font-medium">Dashboard</a>
+          <a href="#" class="text-foreground hover:text-chart-1 transition-colors font-medium">Challenges</a>
+          <a href="#" class="text-foreground hover:text-chart-1 transition-colors font-medium">Friends</a>
+          <a href="#" class="text-foreground hover:text-chart-1 transition-colors font-medium">Leaderboard</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+              <i class="fas fa-bell text-lg"></i>
+              <span class="absolute -top-1 -right-1 w-5 h-5 bg-destructive text-destructive-foreground text-xs rounded-full flex items-center justify-center notification-dot">3</span>
+            </button>
+          </div>
+
+          <!-- User Avatar -->
+          <div class="relative">
+            <!-- Profile image placeholder using unsplash -->
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="User profile" class="w-10 h-10 rounded-full border-2 border-white/20">
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- @END_COMPONENT: Header Navigation -->
+
+  <main class="container mx-auto px-4 py-8 space-y-8">
+    <!-- @COMPONENT: Welcome Section -->
+    <section class="fade-in">
+      <div class="glass-card rounded-3xl p-8 text-center">
+        <h2 class="text-4xl font-bold mb-4 font-serif">Welcome back, Alex!</h2>
+        <p class="text-muted-foreground text-lg mb-6">Ready to crush your goals today? You have 3 active challenges waiting.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="floating-action text-white px-6 py-3 rounded-xl font-semibold" data-event="click:createChallenge">
+            <i class="fas fa-plus mr-2"></i>Create Challenge
+          </button>
+          <button class="glass-dark text-foreground px-6 py-3 rounded-xl font-semibold hover:bg-white/10 transition-colors" data-event="click:joinChallenge">
+            <i class="fas fa-search mr-2"></i>Find Challenges
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- @END_COMPONENT: Welcome Section -->
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- @COMPONENT: Main Dashboard Content -->
+      <div class="lg:col-span-2 space-y-8">
+        
+        <!-- Active Challenges Section -->
+        <section class="fade-in">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold font-serif">Active Challenges</h3>
+            <button class="text-chart-1 hover:text-chart-2 transition-colors font-medium">
+              View All <i class="fas fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Challenge Card 1 -->
+            <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h4 class="text-xl font-semibold mb-2" data-bind="challenge.title">Daily Steps Challenge</h4>
+                  <p class="text-muted-foreground text-sm" data-bind="challenge.description">Walk 10,000 steps every day for 30 days</p>
+                </div>
+                <div class="w-12 h-12 bg-chart-2/20 rounded-xl flex items-center justify-center">
+                  <i class="fas fa-walking text-chart-2 text-lg"></i>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span>Progress</span>
+                  <span class="font-semibold" data-bind="challenge.progress">78% (23/30 days)</span>
+                </div>
+                <div class="w-full bg-muted rounded-full h-2">
+                  <div class="bg-gradient-to-r from-chart-2 to-chart-4 h-2 rounded-full" style="width: 78%"></div>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex -space-x-2">
+                    <!-- Friend avatars participating in challenge -->
+                    <img src="https://pixabay.com/get/g2516acd17f0cb32a1b5a595b35a69ed6346ad5b2b3ff3f686318de0264fdccf427e64d7fb9429ccc6caf2fad95df476307b89a99d85ef65ea7cf2a4c6df5abf6_1280.jpg" alt="Sarah" class="w-8 h-8 rounded-full border-2 border-white">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Mike" class="w-8 h-8 rounded-full border-2 border-white">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Emma" class="w-8 h-8 rounded-full border-2 border-white">
+                    <div class="w-8 h-8 bg-muted rounded-full border-2 border-white flex items-center justify-center text-xs font-semibold">+5</div>
+                  </div>
+                  <button class="bg-chart-2 hover:bg-chart-2/80 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-event="click:updateProgress">
+                    Update Progress
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Challenge Card 2 -->
+            <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h4 class="text-xl font-semibold mb-2" data-bind="challenge.title">Reading Marathon</h4>
+                  <p class="text-muted-foreground text-sm" data-bind="challenge.description">Read 1 book per week for 8 weeks</p>
+                </div>
+                <div class="w-12 h-12 bg-chart-3/20 rounded-xl flex items-center justify-center">
+                  <i class="fas fa-book text-chart-3 text-lg"></i>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span>Progress</span>
+                  <span class="font-semibold" data-bind="challenge.progress">50% (4/8 books)</span>
+                </div>
+                <div class="w-full bg-muted rounded-full h-2">
+                  <div class="bg-gradient-to-r from-chart-3 to-chart-5 h-2 rounded-full" style="width: 50%"></div>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex -space-x-2">
+                    <!-- Friend avatars participating in challenge -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Mike" class="w-8 h-8 rounded-full border-2 border-white">
+                    <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Jessica" class="w-8 h-8 rounded-full border-2 border-white">
+                    <div class="w-8 h-8 bg-muted rounded-full border-2 border-white flex items-center justify-center text-xs font-semibold">+2</div>
+                  </div>
+                  <button class="bg-chart-3 hover:bg-chart-3/80 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-event="click:updateProgress">
+                    Update Progress
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Challenge Card 3 -->
+            <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <h4 class="text-xl font-semibold mb-2" data-bind="challenge.title">Meditation Streak</h4>
+                  <p class="text-muted-foreground text-sm" data-bind="challenge.description">Meditate for 15 minutes daily for 21 days</p>
+                </div>
+                <div class="w-12 h-12 bg-chart-4/20 rounded-xl flex items-center justify-center">
+                  <i class="fas fa-spa text-chart-4 text-lg"></i>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span>Progress</span>
+                  <span class="font-semibold" data-bind="challenge.progress">90% (19/21 days)</span>
+                </div>
+                <div class="w-full bg-muted rounded-full h-2">
+                  <div class="bg-gradient-to-r from-chart-4 to-chart-1 h-2 rounded-full" style="width: 90%"></div>
+                </div>
+                <div class="flex justify-between items-center">
+                  <div class="flex -space-x-2">
+                    <!-- Friend avatars participating in challenge -->
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Emma" class="w-8 h-8 rounded-full border-2 border-white">
+                    <img src="https://pixabay.com/get/g2516acd17f0cb32a1b5a595b35a69ed6346ad5b2b3ff3f686318de0264fdccf427e64d7fb9429ccc6caf2fad95df476307b89a99d85ef65ea7cf2a4c6df5abf6_1280.jpg" alt="Sarah" class="w-8 h-8 rounded-full border-2 border-white">
+                    <div class="w-8 h-8 bg-muted rounded-full border-2 border-white flex items-center justify-center text-xs font-semibold">+3</div>
+                  </div>
+                  <button class="bg-chart-4 hover:bg-chart-4/80 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-event="click:updateProgress">
+                    Update Progress
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Progress Update Card -->
+            <div class="glass-card rounded-2xl p-6 bg-gradient-to-br from-chart-1/10 to-chart-2/10">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-gradient-to-br from-chart-1 to-chart-2 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-camera text-white text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-semibold mb-2">Quick Update</h4>
+                <p class="text-muted-foreground text-sm mb-4">Add photo proof or update your progress instantly</p>
+                <button class="w-full bg-gradient-to-r from-chart-1 to-chart-2 hover:from-chart-1/80 hover:to-chart-2/80 text-white py-3 rounded-xl font-medium transition-all" data-event="click:quickUpdate">
+                  <i class="fas fa-plus mr-2"></i>Add Progress
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Activity Section -->
+        <section class="fade-in">
+          <h3 class="text-2xl font-bold mb-6 font-serif">Recent Activity</h3>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="space-y-4">
+              <!-- @MAP: activities.map(activity => ( -->
+              <div class="flex items-center space-x-4 p-4 hover:bg-white/5 rounded-xl transition-colors">
+                <!-- Activity user avatar -->
+                <img src="https://pixabay.com/get/g2eb31bf20ec44aafd06fa5884216daaa693a34042b44243c28bc703ee9b4e912529dd4762738cb9a41d75e6da1a1f69173ab675c16d21e07e9ff4ae738b9d432_1280.jpg" alt="Sarah" class="w-12 h-12 rounded-full">
+                <div class="flex-1">
+                  <p class="font-medium" data-bind="activity.description">
+                    <span class="text-chart-1 font-semibold">Sarah Johnson</span> completed day 25 of Daily Steps Challenge
+                  </p>
+                  <p class="text-muted-foreground text-sm" data-bind="activity.timestamp">2 minutes ago</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="bg-chart-2/20 text-chart-2 px-3 py-1 rounded-full text-sm font-medium">
+                    <i class="fas fa-walking mr-1"></i>12,847 steps
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 p-4 hover:bg-white/5 rounded-xl transition-colors">
+                <!-- Activity user avatar -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Mike" class="w-12 h-12 rounded-full">
+                <div class="flex-1">
+                  <p class="font-medium" data-bind="activity.description">
+                    <span class="text-chart-1 font-semibold">Mike Chen</span> finished reading "Atomic Habits" for Reading Marathon
+                  </p>
+                  <p class="text-muted-foreground text-sm" data-bind="activity.timestamp">15 minutes ago</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="bg-chart-3/20 text-chart-3 px-3 py-1 rounded-full text-sm font-medium">
+                    <i class="fas fa-book mr-1"></i>Book #5
+                  </span>
+                  <!-- Small photo proof thumbnail -->
+                  <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Book photo proof" class="w-8 h-8 rounded object-cover">
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 p-4 hover:bg-white/5 rounded-xl transition-colors">
+                <!-- Activity user avatar -->
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Emma" class="w-12 h-12 rounded-full">
+                <div class="flex-1">
+                  <p class="font-medium" data-bind="activity.description">
+                    <span class="text-chart-1 font-semibold">Emma Wilson</span> moved to 2nd place in Meditation Streak leaderboard
+                  </p>
+                  <p class="text-muted-foreground text-sm" data-bind="activity.timestamp">1 hour ago</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="bg-chart-4/20 text-chart-4 px-3 py-1 rounded-full text-sm font-medium">
+                    <i class="fas fa-trophy mr-1"></i>2nd Place
+                  </span>
+                </div>
+              </div>
+              <!-- @END_MAP )) -->
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- @END_COMPONENT: Main Dashboard Content -->
+
+      <!-- @COMPONENT: Sidebar Content -->
+      <div class="space-y-8">
+        
+        <!-- Live Leaderboard -->
+        <section class="fade-in">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-bold font-serif">Live Leaderboard</h3>
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-chart-2 rounded-full notification-dot"></div>
+                <span class="text-xs text-muted-foreground">Live</span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <!-- @MAP: leaderboard.map((user, index) => ( -->
+              <div class="leaderboard-item flex items-center space-x-3 p-3 rounded-xl">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold" style="background: linear-gradient(135deg, hsl(var(--chart-1)) 0%, hsl(var(--chart-2)) 100%);">
+                  <span class="text-white">1</span>
+                </div>
+                <!-- Leaderboard user avatar -->
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Alex (You)" class="w-10 h-10 rounded-full border-2 border-chart-1">
+                <div class="flex-1">
+                  <p class="font-semibold" data-bind="user.name">Alex (You)</p>
+                  <p class="text-muted-foreground text-sm" data-bind="user.score">8,420 points</p>
+                </div>
+                <div class="text-right">
+                  <div class="w-12 h-2 bg-muted rounded-full">
+                    <div class="w-full h-2 bg-gradient-to-r from-chart-1 to-chart-2 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="leaderboard-item flex items-center space-x-3 p-3 rounded-xl">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold bg-muted">
+                  <span class="text-foreground">2</span>
+                </div>
+                <!-- Leaderboard user avatar -->
+                <img src="https://pixabay.com/get/g78a6f87e56073e0b091ec8cadacf623d2df31e7ccd91772bbe945075a6e2e69527213fc0fe9f12bf0e8db1c56eaf85b3ff2c022df8bfa747949edeb9bbe621b9_1280.jpg" alt="Sarah" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                  <p class="font-semibold" data-bind="user.name">Sarah Johnson</p>
+                  <p class="text-muted-foreground text-sm" data-bind="user.score">7,890 points</p>
+                </div>
+                <div class="text-right">
+                  <div class="w-12 h-2 bg-muted rounded-full">
+                    <div class="w-10 h-2 bg-gradient-to-r from-chart-2 to-chart-4 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="leaderboard-item flex items-center space-x-3 p-3 rounded-xl">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold bg-muted">
+                  <span class="text-foreground">3</span>
+                </div>
+                <!-- Leaderboard user avatar -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Mike" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                  <p class="font-semibold" data-bind="user.name">Mike Chen</p>
+                  <p class="text-muted-foreground text-sm" data-bind="user.score">6,750 points</p>
+                </div>
+                <div class="text-right">
+                  <div class="w-12 h-2 bg-muted rounded-full">
+                    <div class="w-8 h-2 bg-gradient-to-r from-chart-3 to-chart-5 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="leaderboard-item flex items-center space-x-3 p-3 rounded-xl">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold bg-muted">
+                  <span class="text-foreground">4</span>
+                </div>
+                <!-- Leaderboard user avatar -->
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Emma" class="w-10 h-10 rounded-full">
+                <div class="flex-1">
+                  <p class="font-semibold" data-bind="user.name">Emma Wilson</p>
+                  <p class="text-muted-foreground text-sm" data-bind="user.score">6,120 points</p>
+                </div>
+                <div class="text-right">
+                  <div class="w-12 h-2 bg-muted rounded-full">
+                    <div class="w-7 h-2 bg-gradient-to-r from-chart-4 to-chart-1 rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- @END_MAP )) -->
+            </div>
+
+            <button class="w-full mt-4 text-chart-1 hover:text-chart-2 transition-colors font-medium text-sm">
+              View Full Leaderboard <i class="fas fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Friends Section -->
+        <section class="fade-in">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-bold font-serif">Friends</h3>
+              <button class="text-chart-1 hover:text-chart-2 transition-colors">
+                <i class="fas fa-user-plus"></i>
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Friend Search -->
+              <div class="relative">
+                <input type="text" placeholder="Search friends..." class="w-full bg-input border border-border rounded-xl px-4 py-3 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-ring" data-implementation="Search friends API">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground"></i>
+              </div>
+
+              <!-- Online Friends -->
+              <div class="space-y-3">
+                <!-- @MAP: onlineFriends.map(friend => ( -->
+                <div class="flex items-center space-x-3 p-2 hover:bg-white/5 rounded-lg transition-colors">
+                  <div class="relative">
+                    <!-- Friend avatar -->
+                    <img src="https://pixabay.com/get/g12be590e087ca4eb1fdf2c632104cf93f764fb1207fe49fd6cda7eb69b289b98f3fe6766e5ae193adbb084f7af11342b012c961c92cdbc51ae0cd9e126498d81_1280.jpg" alt="Sarah" class="w-10 h-10 rounded-full">
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-chart-2 border-2 border-white rounded-full"></div>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-sm" data-bind="friend.name">Sarah Johnson</p>
+                    <p class="text-muted-foreground text-xs" data-bind="friend.status">In Daily Steps Challenge</p>
+                  </div>
+                  <button class="text-muted-foreground hover:text-chart-1 transition-colors">
+                    <i class="fas fa-comment text-sm"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center space-x-3 p-2 hover:bg-white/5 rounded-lg transition-colors">
+                  <div class="relative">
+                    <!-- Friend avatar -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Mike" class="w-10 h-10 rounded-full">
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-chart-2 border-2 border-white rounded-full"></div>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-sm" data-bind="friend.name">Mike Chen</p>
+                    <p class="text-muted-foreground text-xs" data-bind="friend.status">Just finished reading</p>
+                  </div>
+                  <button class="text-muted-foreground hover:text-chart-1 transition-colors">
+                    <i class="fas fa-comment text-sm"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center space-x-3 p-2 hover:bg-white/5 rounded-lg transition-colors">
+                  <div class="relative">
+                    <!-- Friend avatar -->
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Emma" class="w-10 h-10 rounded-full">
+                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-muted border-2 border-white rounded-full"></div>
+                  </div>
+                  <div class="flex-1">
+                    <p class="font-medium text-sm" data-bind="friend.name">Emma Wilson</p>
+                    <p class="text-muted-foreground text-xs" data-bind="friend.status">Last seen 5 min ago</p>
+                  </div>
+                  <button class="text-muted-foreground hover:text-chart-1 transition-colors">
+                    <i class="fas fa-comment text-sm"></i>
+                  </button>
+                </div>
+                <!-- @END_MAP )) -->
+              </div>
+
+              <!-- Friend Requests -->
+              <div class="border-t border-border pt-4">
+                <p class="text-sm font-medium mb-3">Pending Requests (2)</p>
+                <div class="space-y-2">
+                  <div class="flex items-center space-x-3 p-2 bg-accent/20 rounded-lg">
+                    <!-- Friend request avatar -->
+                    <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=50&h=50" alt="Jessica" class="w-8 h-8 rounded-full">
+                    <div class="flex-1">
+                      <p class="font-medium text-sm" data-bind="request.name">Jessica Lee</p>
+                    </div>
+                    <div class="flex space-x-1">
+                      <button class="w-6 h-6 bg-chart-2 hover:bg-chart-2/80 text-white rounded-full flex items-center justify-center transition-colors" data-event="click:acceptFriend">
+                        <i class="fas fa-check text-xs"></i>
+                      </button>
+                      <button class="w-6 h-6 bg-destructive hover:bg-destructive/80 text-white rounded-full flex items-center justify-center transition-colors" data-event="click:declineFriend">
+                        <i class="fas fa-times text-xs"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics Card -->
+        <section class="fade-in">
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-xl font-bold mb-6 font-serif">Your Stats</h3>
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <span class="text-muted-foreground">Total Points</span>
+                <span class="font-bold text-lg" data-bind="stats.totalPoints">8,420</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-muted-foreground">Challenges Won</span>
+                <span class="font-bold text-lg text-chart-2" data-bind="stats.challengesWon">12</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-muted-foreground">Current Streak</span>
+                <span class="font-bold text-lg text-chart-3" data-bind="stats.currentStreak">7 days</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-muted-foreground">Global Rank</span>
+                <span class="font-bold text-lg text-chart-1" data-bind="stats.globalRank">#47</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- @END_COMPONENT: Sidebar Content -->
+    </div>
+
+    <!-- @COMPONENT: Progress Update Modal (Hidden by default) -->
+    <!-- @STATE: isProgressModalOpen:boolean = false -->
+    <div id="progressModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card rounded-3xl p-8 w-full max-w-lg">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-bold font-serif">Update Progress</h3>
+          <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:closeModal">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+
+        <form class="space-y-6" data-implementation="Progress update form with validation">
+          <div>
+            <label class="block text-sm font-medium mb-2">Challenge</label>
+            <select class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+              <option>Daily Steps Challenge</option>
+              <option>Reading Marathon</option>
+              <option>Meditation Streak</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Progress Value</label>
+            <input type="number" placeholder="Enter your progress..." class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Photo Proof (Optional)</label>
+            <div class="border-2 border-dashed border-border rounded-xl p-8 text-center hover:bg-accent/20 transition-colors cursor-pointer" data-implementation="Photo upload with drag and drop">
+              <i class="fas fa-camera text-4xl text-muted-foreground mb-4"></i>
+              <p class="text-muted-foreground">Drag and drop a photo or click to browse</p>
+              <input type="file" class="hidden" accept="image/*" data-mock="true">
+            </div>
+          </div>
+
+          <div class="flex space-x-4">
+            <button type="button" class="flex-1 bg-muted hover:bg-muted/80 text-foreground py-3 rounded-xl font-medium transition-colors" data-event="click:closeModal">
+              Cancel
+            </button>
+            <button type="submit" class="flex-1 floating-action text-white py-3 rounded-xl font-medium" data-event="submit:updateProgress">
+              Update Progress
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- @END_COMPONENT: Progress Update Modal -->
+
+    <!-- @COMPONENT: Challenge Creation Modal (Hidden by default) -->
+    <!-- @STATE: isChallengeModalOpen:boolean = false -->
+    <div id="challengeModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <div class="glass-card rounded-3xl p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-bold font-serif">Create New Challenge</h3>
+          <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:closeModal">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+
+        <form class="space-y-6" data-implementation="Challenge creation form with validation">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">Challenge Name</label>
+              <input type="text" placeholder="e.g., 30-Day Fitness Journey" class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-2">Challenge Type</label>
+              <select class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+                <option>Numeric (Steps, Pages, etc.)</option>
+                <option>Boolean (Yes/No Daily)</option>
+                <option>Photo Proof Required</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Description</label>
+            <textarea placeholder="Describe your challenge..." rows="3" class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring resize-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">Start Date</label>
+              <input type="date" class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-2">End Date</label>
+              <input type="date" class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-2">Target Value</label>
+              <input type="number" placeholder="e.g., 10000" class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Invite Friends</label>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <!-- Selected friends -->
+              <span class="bg-chart-1/20 text-chart-1 px-3 py-1 rounded-full text-sm flex items-center">
+                Sarah Johnson <button class="ml-2 hover:text-chart-1/70"><i class="fas fa-times"></i></button>
+              </span>
+              <span class="bg-chart-2/20 text-chart-2 px-3 py-1 rounded-full text-sm flex items-center">
+                Mike Chen <button class="ml-2 hover:text-chart-2/70"><i class="fas fa-times"></i></button>
+              </span>
+            </div>
+            <input type="text" placeholder="Search friends to invite..." class="w-full bg-input border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring">
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <input type="checkbox" id="publicChallenge" class="rounded border-border">
+            <label for="publicChallenge" class="text-sm">Make this challenge public (others can discover and join)</label>
+          </div>
+
+          <div class="flex space-x-4">
+            <button type="button" class="flex-1 bg-muted hover:bg-muted/80 text-foreground py-3 rounded-xl font-medium transition-colors" data-event="click:closeModal">
+              Cancel
+            </button>
+            <button type="submit" class="flex-1 floating-action text-white py-3 rounded-xl font-medium" data-event="submit:createChallenge">
+              Create Challenge
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- @END_COMPONENT: Challenge Creation Modal -->
+
+    <!-- @COMPONENT: Notification Toast Container -->
+    <div id="notificationContainer" class="fixed top-4 right-4 z-60 space-y-2">
+      <!-- Example notification (hidden by default) -->
+      <div class="glass-card rounded-xl p-4 max-w-sm slide-in hidden" data-implementation="Real-time notification system">
+        <div class="flex items-start space-x-3">
+          <div class="w-10 h-10 bg-chart-2/20 rounded-full flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-trophy text-chart-2"></i>
+          </div>
+          <div class="flex-1">
+            <p class="font-medium text-sm">New Achievement!</p>
+            <p class="text-muted-foreground text-xs">You've moved up to 1st place in Daily Steps Challenge</p>
+          </div>
+          <button class="text-muted-foreground hover:text-foreground transition-colors">
+            <i class="fas fa-times text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- @END_COMPONENT: Notification Toast Container -->
+  </main>
+
+  <!-- Floating Action Button for Quick Actions -->
+  <div class="fixed bottom-6 right-6 z-40">
+    <div class="relative group">
+      <button class="floating-action w-14 h-14 rounded-full text-white flex items-center justify-center" data-event="click:toggleQuickActions">
+        <i class="fas fa-plus text-xl"></i>
+      </button>
+      
+      <!-- Quick action menu (hidden by default) -->
+      <div class="absolute bottom-16 right-0 glass-card rounded-2xl p-2 space-y-2 hidden group-hover:block" data-implementation="Quick action menu">
+        <button class="w-full flex items-center space-x-3 px-4 py-3 hover:bg-white/10 rounded-xl transition-colors text-left" data-event="click:quickProgress">
+          <i class="fas fa-chart-line text-chart-1"></i>
+          <span class="text-sm font-medium">Quick Progress</span>
+        </button>
+        <button class="w-full flex items-center space-x-3 px-4 py-3 hover:bg-white/10 rounded-xl transition-colors text-left" data-event="click:createChallenge">
+          <i class="fas fa-trophy text-chart-2"></i>
+          <span class="text-sm font-medium">New Challenge</span>
+        </button>
+        <button class="w-full flex items-center space-x-3 px-4 py-3 hover:bg-white/10 rounded-xl transition-colors text-left" data-event="click:inviteFriend">
+          <i class="fas fa-user-plus text-chart-3"></i>
+          <span class="text-sm font-medium">Invite Friend</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // TODO: Implement WebSocket connection for real-time updates
+      // TODO: Implement JWT authentication and token management
+      // TODO: Implement API communication layer
+      // TODO: Implement file upload functionality
+      // TODO: Implement progressive web app features
+      
+      // Basic interaction handlers for the mockup
+      document.addEventListener('DOMContentLoaded', function() {
+        // Modal handlers
+        const progressModal = document.getElementById('progressModal');
+        const challengeModal = document.getElementById('challengeModal');
+        
+        // Show/hide modals
+        function showModal(modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        
+        function hideModal(modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        
+        // Event delegation for modal triggers
+        document.addEventListener('click', function(e) {
+          const button = e.target.closest('button');
+          if (!button) return;
+          
+          if (button.hasAttribute('data-event')) {
+            const event = button.getAttribute('data-event');
+            
+            switch(event) {
+              case 'click:updateProgress':
+              case 'click:quickUpdate':
+              case 'click:quickProgress':
+                showModal(progressModal);
+                break;
+              case 'click:createChallenge':
+                showModal(challengeModal);
+                break;
+              case 'click:closeModal':
+                hideModal(progressModal);
+                hideModal(challengeModal);
+                break;
+            }
+          }
+        });
+        
+        // Form submission handlers
+        document.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // TODO: Implement form validation and API submission
+          console.log('Form submitted:', e.target);
+        });
+        
+        // Simulate real-time notifications
+        setTimeout(() => {
+          const notification = document.querySelector('#notificationContainer .glass-card');
+          if (notification) {
+            notification.classList.remove('hidden');
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+              notification.classList.add('hidden');
+            }, 5000);
+          }
+        }, 3000);
+        
+        // TODO: Implement real-time leaderboard updates via WebSocket
+        // TODO: Implement friend search and management
+        // TODO: Implement photo capture and upload
+        // TODO: Implement push notification registration
+      });
+    })();
+  </script>
+</body>
+</html>
